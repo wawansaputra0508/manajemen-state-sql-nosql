@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Tugas Mahasiswa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Manajemen Tugas Mahasiswa</h1>
+      <p>SQL (SQLite) + NoSQL (IndexedDB) + LocalStorage</p>
+    </div>
+    <button id="themeBtn" class="secondary" type="button">Mode Gelap</button>
+  </header>
+
+  <main class="container">
+    <section class="card state-box">
+      <div class="state-info">
+        <div class="state-row">
+          <span id="connDot" class="dot offline" aria-hidden="true"></span>
+          <strong id="connText">Memeriksa koneksi…</strong>
+        </div>
+        <div id="stateText" class="meta">Menyiapkan data…</div>
+        <div id="lastSyncText" class="meta">Sinkronisasi terakhir: belum pernah</div>
+      </div>
+      <div class="state-actions">
+        <button id="syncBtn" type="button">Sinkronisasi</button>
+        <div class="badges">
+          <span class="badge">SQLite</span>
+          <span class="badge">IndexedDB</span>
+          <span class="badge">LocalStorage</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <section class="grid">
+      <div class="card">
+        <h2 id="formTitle">Tambah Tugas</h2>
+        <form id="taskForm" novalidate>
+          <input type="hidden" id="taskId">
+          <label>Judul
+            <input id="title" placeholder="Contoh: Tugas Basis Data" autocomplete="off">
+          </label>
+          <label>Deskripsi
+            <textarea id="description" rows="3" placeholder="Contoh: Membuat ERD dan implementasi SQL"></textarea>
+          </label>
+          <div class="two">
+            <label>Status
+              <select id="status">
+                <option value="Belum Selesai">Belum Selesai</option>
+                <option value="Selesai">Selesai</option>
+              </select>
+            </label>
+            <label>Prioritas
+              <select id="priority">
+                <option value="Rendah">Rendah</option>
+                <option value="Sedang" selected>Sedang</option>
+                <option value="Tinggi">Tinggi</option>
+              </select>
+            </label>
+          </div>
+          <div id="formError" class="form-error" hidden></div>
+          <div class="actions">
+            <button type="submit" id="submitBtn">Simpan</button>
+            <button type="button" id="resetBtn" class="secondary">Batal</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="list-head">
+          <h2>Daftar Tugas</h2>
+          <span id="taskCount" class="meta"></span>
+        </div>
+        <div id="taskList" class="list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>Wawan Saputra</strong> &middot; NIM 105841100124 &middot; Proyek Manajemen State dengan SQL dan NoSQL</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
