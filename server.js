@@ -4,9 +4,15 @@ const db = require('./database/database');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const HOST = process.env.HOST || '0.0.0.0';
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Health check untuk verifikasi deployment (dipakai CI/CD & monitoring)
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok' });
+});
 
 const VALID_STATUS = ['Belum Selesai', 'Selesai'];
 const VALID_PRIORITY = ['Rendah', 'Sedang', 'Tinggi'];
@@ -95,6 +101,6 @@ app.delete('/api/tasks/:id', (req, res) => {
   res.json({ message: 'Tugas berhasil dihapus.', id });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server berjalan di http://localhost:${PORT}`);
+app.listen(PORT, HOST, () => {
+  console.log(`Server berjalan di http://${HOST}:${PORT}`);
 });
